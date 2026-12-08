@@ -76,18 +76,25 @@ export async function GET(request: Request) {
       sub?: string;
       email?: string;
       email_verified?: boolean;
+      verified_email?: boolean;
       name?: string;
       picture?: string;
     };
 
-    if (!profile.sub || !profile.email || profile.email_verified === false) {
+    // ตรวจสอบอีเมล Gmail: ต้องมีอีเมล + ยืนยันแล้ว
+    const email = typeof profile.email === "string" ? profile.email.trim() : "";
+    const emailVerified =
+      profile.email_verified === true || profile.verified_email === true;
+    const emailOk = email.includes("@") && email.split("@")[1]?.includes(".");
+
+    if (!profile.sub || !emailOk || !emailVerified) {
       return back(request, "google_email");
     }
 
     const user = upsertUser({
       sub: profile.sub,
-      email: profile.email,
-      name: profile.name?.trim() || profile.email.split("@")[0],
+      email,
+      name: profile.name?.trim() || email.split("@")[0],
       picture: profile.picture ?? null,
     });
 
