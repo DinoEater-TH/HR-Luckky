@@ -596,59 +596,6 @@ function Landing({
           </p>
         ) : null}
 
-        {me.devLogin ? (
-          <>
-            <div className="divider">หรือ</div>
-            <form className="dev-box" onSubmit={onDevLogin}>
-              <p
-                style={{
-                  margin: "0 0 12px",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "#cfd8e7",
-                }}
-              >
-                โหมดทดลอง (ไม่ใช้ Gmail)
-              </p>
-              <div className="field" style={{ marginBottom: 10 }}>
-                <label htmlFor="dev-name">ชื่อที่แสดง</label>
-                <input
-                  id="dev-name"
-                  className="input"
-                  placeholder="เช่น สมชาย ใจดี"
-                  value={devName}
-                  maxLength={40}
-                  onChange={(event) => onDevName(event.target.value)}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="dev-email">
-                  อีเมลจำลอง (เว้นว่างเพื่อสุ่มบัญชีใหม่)
-                </label>
-                <input
-                  id="dev-email"
-                  className="input"
-                  type="email"
-                  placeholder="tester@demo.local"
-                  value={devEmail}
-                  onChange={(event) => onDevEmail(event.target.value)}
-                />
-              </div>
-              <button
-                className="btn btn-ghost btn-block"
-                style={{ marginTop: 14 }}
-                type="submit"
-                disabled={devBusy}
-              >
-                {devBusy ? "กำลังเข้าสู่ระบบ..." : "เข้าเล่นโหมดทดลอง"}
-              </button>
-              <p className="hint">
-                ใช้สำหรับทดสอบระบบก่อนเปิดกิจกรรมจริง
-                ข้อมูลจะถูกเก็บในฐานข้อมูลเดียวกับผู้เล่นจริง
-              </p>
-            </form>
-          </>
-        ) : null}
 
         <div
           className="pill-row"
