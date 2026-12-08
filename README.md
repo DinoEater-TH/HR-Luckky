@@ -171,6 +171,22 @@ docker compose up -d --build
 - reverse proxy + HTTPS ผ่าน Caddy (`https://your-domain.com` → app อัตโนมัติ)
 - สำรองข้อมูลด้วยการ copy `data/lucky.db` (ควรหยุดเขียนระหว่าง backup หรือใช้ `sqlite3 .backup`)
 
+### ใช้ GitHub Actions ยกระดับไปยัง VPS (แบบอัตโนมัติ)
+
+มี workflow ใน `.github/workflows/deploy.yml` ให้แล้ว — เมื่อ push commit ขึ้น branch `main` (หรือกด **Run workflow** ใน GitHub Actions) ระบบจะ:
+
+1. Build Docker image บน GitHub runner
+2. SSH เชื่อมต่อไปยังเครื่อง VPS (`secrets.VPS_HOST`, `secrets.VPS_USER`, `secrets.VPS_SSH_KEY`)
+3. บน VPS: `git pull origin main` → `docker compose up -d --build` → cleanup image เก่า
+
+ตั้งค่า secrets ใน GitHub repo (`Settings → Secrets and variables → Actions`):
+
+- `VPS_HOST` — IP address ของ VPS
+- `VPS_USER` — username สำหรับ SSH (เช่น `ubuntu`)
+- `VPS_SSH_KEY` — private SSH key (private key เต็ม) สำหรับ SSH
+
+หลัง deploy เสร็จ ระบบจะรันอัตโนมัติบน VPS เหมือนกับรันบนเครื่องตัวเอง (ใช้ Docker + Caddy + HTTPS)
+
 ---
 
 ## โครงสร้างโปรเจกต์
