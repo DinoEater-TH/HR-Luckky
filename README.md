@@ -146,7 +146,7 @@ npm start   # default port 3000
 
 ### ใช้ Docker บน VPS (แนะนำ)
 
-มี `Dockerfile` + `docker-compose.yml` ให้แล้ว — แค่รันได้ 2 คำสั่ง:
+มี `Dockerfile` + `docker-compose.yml` + `Caddyfile` ให้แล้ว — แค่รันได้ 2 คำสั่ง:
 
 ```bash
 docker compose up -d --build
@@ -154,11 +154,21 @@ docker compose up -d --build
 
 - แก้ค่าใน `docker-compose.yml` (APP_URL, AUTH_SECRET, ADMIN_PASSWORD, ADMIN_EMAILS)
 - volume `lucky-data` จะเก็บไฟล์ SQLite (`/app/data/lucky.db`) ที่หายไปทุก container restart
-- ต่อ reverse proxy + HTTPS (Nginx/Caddy) ถ้า deploy บน domain จริง
+- มี Caddy ให้รันอัตโนมัติ: ตั้ง `APP_DOMAIN` (เช่น `game.example.com`) และ `ACME_EMAIL` ใน env ของ compose/Caddyfile
 
+คำสั่ง deploy บน VPS:
+
+```bash
+git clone https://github.com/DinoEater-TH/HR-Luckky.git
+cd HR-Luckky
+cp .env.example .env          # แล้วใส่ค่าจริง (APP_DOMAIN, AUTH_SECRET, ...)
+docker compose up -d --build
+```
+
+- ตั้ง DNS `A` record ของ domain ไปยัง IP ของ VPS
 - ตั้ง `APP_URL=https://your-domain.com` และเพิ่ม redirect URI ใน Google Console
 - ตั้ง `AUTH_SECRET` และ `ADMIN_PASSWORD` ที่แข็งแรง
-- reverse proxy (Nginx/Caddy) + HTTPS
+- reverse proxy + HTTPS ผ่าน Caddy (`https://your-domain.com` → app อัตโนมัติ)
 - สำรองข้อมูลด้วยการ copy `data/lucky.db` (ควรหยุดเขียนระหว่าง backup หรือใช้ `sqlite3 .backup`)
 
 ---

@@ -1,0 +1,7 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$APP_DOMAIN} {
+    reverse_proxy hr-dragon-ball:3000
+}

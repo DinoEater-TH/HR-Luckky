@@ -2,8 +2,9 @@ services:
   hr-dragon-ball:
     build: .
     container_name: hr-dragon-ball
-    ports:
-      - "3000:3000"
+    restart: unless-stopped
+    expose:
+      - "3000"
     volumes:
       - lucky-data:/app/data
     environment:
@@ -14,5 +15,24 @@ services:
       APP_URL: https://your-domain.com
       ALLOW_DEV_LOGIN: "0"
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: hr-dragon-ball-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@example.com}
+    depends_on:
+      - hr-dragon-ball
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
 volumes:
   lucky-data:
+  caddy_data:
+  caddy_config:
