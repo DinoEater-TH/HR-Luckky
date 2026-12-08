@@ -1,0 +1,18 @@
+services:
+  hr-dragon-ball:
+    build: .
+    container_name: hr-dragon-ball
+    ports:
+      - "3000:3000"
+    volumes:
+      - lucky-data:/app/data
+    environment:
+      NODE_ENV: production
+      AUTH_SECRET: change-this-to-a-long-random-secret
+      ADMIN_PASSWORD: admin1234
+      ADMIN_EMAILS: pongka@kku.ac.th
+      APP_URL: https://your-domain.com
+      ALLOW_DEV_LOGIN: "0"
+
+volumes:
+  lucky-data:

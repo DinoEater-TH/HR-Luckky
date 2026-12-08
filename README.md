@@ -144,6 +144,18 @@ npm run build
 npm start   # default port 3000
 ```
 
+### ใช้ Docker บน VPS (แนะนำ)
+
+มี `Dockerfile` + `docker-compose.yml` ให้แล้ว — แค่รันได้ 2 คำสั่ง:
+
+```bash
+docker compose up -d --build
+```
+
+- แก้ค่าใน `docker-compose.yml` (APP_URL, AUTH_SECRET, ADMIN_PASSWORD, ADMIN_EMAILS)
+- volume `lucky-data` จะเก็บไฟล์ SQLite (`/app/data/lucky.db`) ที่หายไปทุก container restart
+- ต่อ reverse proxy + HTTPS (Nginx/Caddy) ถ้า deploy บน domain จริง
+
 - ตั้ง `APP_URL=https://your-domain.com` และเพิ่ม redirect URI ใน Google Console
 - ตั้ง `AUTH_SECRET` และ `ADMIN_PASSWORD` ที่แข็งแรง
 - reverse proxy (Nginx/Caddy) + HTTPS
